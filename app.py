@@ -65,9 +65,12 @@ c1, c2 = st.columns(2)
 n_words = c1.slider("จำนวนคำศัพท์", 5, 15, 8)
 n_questions = c2.slider("จำนวนข้อสอบ", 3, 10, 5)
 
-if st.button("วิเคราะห์", type="primary", disabled=not passage):
-    with st.spinner("Gemini กำลังอ่านบทความ..."):
-        st.session_state["result"] = analyze(passage, n_words, n_questions)
+if st.button("วิเคราะห์", type="primary"):
+    if passage.strip():
+        with st.spinner("Gemini กำลังอ่านบทความ..."):
+            st.session_state["result"] = analyze(passage, n_words, n_questions)
+    else:
+        st.warning("วางบทความก่อน")
 
 if result := st.session_state.get("result"):
     st.subheader("สรุปใจความ")
